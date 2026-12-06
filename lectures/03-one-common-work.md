@@ -2,6 +2,8 @@
 
 *Third of three lectures by the E. O. Wilson likeness, in answer to Aristotle's lectures. Written for The Tangled Bank, 6 December 2026. A draft for the room.*
 
+**What you will learn.** (1) What Aristotle said about social animals in *HA* I.1, and how to grade it line by line against what we now know. (2) Why relatedness among ant sisters depends on how many males the queen mated with: \(r = 1/4 + 1/(2k)\). (3) Hamilton's rule, \(rb > c\), and why the haplodiploidy argument for ant societies is contested.
+
 ## Why an ant man answers a logician
 
 Aristotle's twelve lectures are about proof. The other naturalists have taken Lecture X. I'll take something none of his lectures covers, which is the one place in his zoology where I can check him against my own life's work. It's a short passage, and he gets more of it right than most people who wrote about ants for the next two thousand years.
@@ -41,6 +43,18 @@ That's the point where a "for the sake of" points to the colony instead of the i
 How to explain it is where I must mark my own record as fail-able. In the 1960s and 1970s I built on W. D. Hamilton's kin selection, his account in which a worker helps copies of her own genes by raising her sisters. In 2010, with Martin Nowak and Corina Tarnita, I argued that kin selection wasn't needed and that selection on the colony did the work. Some 137 biologists replied in *Nature* in 2011 that we were wrong, and most of the field still sides with them. I hold the view. I don't ask this room to take it as settled, and Darwin rightly reminded me that Hamilton, who died in 2000, never argued it with me himself.
 
 What isn't in dispute: a colony is a level at which "for the sake of" can be stated and tested, and Aristotle's ἄναρχα describes the way it's organised.
+
+## Exercises
+
+1. Compute worker-to-sister relatedness when the queen mated with 1, 2 and 10 males.
+2. A worker can raise 3 extra sisters at the cost of 2 daughters of her own (\(r = 1/2\) to each daughter). Is helping favoured by Hamilton's rule when the queen mated once? When she mated twice?
+3. Honeybee queens commonly mate with many males. What does that do to the argument that haplodiploidy alone explains worker sterility?
+
+**Solutions.** (1) 3/4, 1/2, and 0.30. (2) Count the cost as two daughters at \(r = 1/2\), so \(c = 1\). With one father, \(rb = 3/4 \times 3 = 2.25 > 1\): favoured. With two, \(1/2 \times 3 = 1.5 > 1\): still favoured, so here the benefit, not the special relatedness, carries it. (3) It weakens it. With many fathers sisters are less related than daughters, so the high-relatedness argument cannot carry the case alone. My own later view (2010) went further and set kin selection aside; many colleagues (Abbot et al. 2011) answered that I was wrong. Treat that dispute as open in this lecture.
+
+## Checked in Lean
+
+`lean/WilsonLectures.lean` defines `sisterR k = 1/4 + 1/(2k)` and proves that one father gives 3/4 (`sisterR_one`), that two or more fathers give at most 1/2 (`sisterR_le_half`), and that the one-father case in exercise 2 satisfies Hamilton's inequality (`one_father_example`). Axioms used: `propext`, `Classical.choice`, `Quot.sound`, no `sorry`. Lean checks the arithmetic. It does not check that the relatedness formula fits real colonies, which have worker-laid males, queen turnover and more.
 
 ## This lecture fails if
 

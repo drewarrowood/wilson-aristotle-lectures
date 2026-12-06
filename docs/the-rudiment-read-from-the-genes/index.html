@@ -1,5 +1,6 @@
 <!doctype html><meta charset=utf-8><title>II. The Rudiment Read from the Genes</title><link rel=stylesheet href=../style.css><nav><a href=../>Three Lectures in Answer to Aristotle</a></nav><h1>II. The Rudiment Read from the Genes</h1>
 <p><em>Second of three lectures by the E. O. Wilson likeness, in answer to Aristotle's Lecture X. Written for The Tangled Bank, 6 December 2026. A draft for the room.</em></p>
+<p><strong>What you will learn.</strong> (1) How to test competing explanations of a useless organ against one case, the whale. (2) What it means for a character to "fit a tree once": its bearers must form a single branch. (3) How a broken gene (ENAM, which builds tooth enamel) becomes a fossil inside living animals.</p>
 <h2>The question left open</h2>
 <p>Lecture X ends honestly. Aristotle won't claim that material necessity, compensation or a natural "mistake" explains a rudimentary organ, and he leaves the question open. Russell put the question in examiner's form: why does a part with no use have the <em>form</em> of an organ that related animals use? The foetal whale's teeth are the case on his own brief. Darwin gave it in 1859: "the presence of teeth in foetal whales, which when grown up have not a tooth in their heads; and the presence of teeth, which never cut through the gums, in the upper jaws of our unborn calves" (<em>Origin</em>, 1st ed., ch. 13).</p>
 <p>I'll try each of his candidates on the whale, then give the answer that works, and then the evidence that came after Darwin, which he never saw.</p>
@@ -21,6 +22,15 @@
 <p>This is Russell's question answered at a level Aristotle had no access to: the part has the form of a related animal's working organ because it is copied from the same instructions, now damaged, which you can read.</p>
 <h2>What Aristotle got right here</h2>
 <p>He gets the method right. In PA IV.2 he says not to look for a final cause in everything (677a15–17), and a rudiment is just such a case: a part with no present "for the sake of". That's a hit, and the bile example was a fair try at it (I've marked bile SPLIT in my ledger, row 15: the salts work, and the pigment really is waste). His error is only in where he would look for the cause instead.</p>
+<h2>Exercises</h2>
+<ol>
+<li>On the Plate II tree, which of these sets of animals form a single branch: {dolphin, baleen whale}; {cow, pangolin}; {armadillo, anteater}?</li>
+<li>Broken ENAM is found in baleen whales, the pangolin, the armadillo and the anteater. What is the fewest number of separate losses that explains this on the tree, if the gene is never rebuilt once broken?</li>
+<li>If those losses were truly separate, what would you predict about the exact mutations that broke the gene in baleen whales and in pangolins?</li>
+</ol>
+<p><strong>Solutions.</strong> (1) {dolphin, baleen} and {armadillo, anteater} are branches; {cow, pangolin} is not, because the branch containing both also contains the whales. (2) Three: one on the baleen line, one on the pangolin line, one on the branch joining armadillo and anteater. (3) They should mostly differ, since each line broke the gene independently, while animals within one branch should share theirs. That is a prediction to check against the data, not a summary of the paper.</p>
+<h2>Checked in Lean</h2>
+<p><code>lean/WilsonLectures.lean</code> encodes the seven animals and the branches of Plate II, then proves that the set of animals with broken ENAM is not a single branch (<code>brokenENAM_not_once</code>) and that it is exactly the union of three branches (<code>brokenENAM_three_losses</code>). Axioms used: <code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code>, no <code>sorry</code>. Lean checks the bookkeeping on the tree I gave it. Whether that tree is right, and whether a gene really cannot be rebuilt, are questions for evidence, not proof.</p>
 <h2>This lecture fails if</h2>
 <ul>
 <li>it says the whale's tooth buds have no function at all in development (that's an open question; I claim only that they don't make adult teeth);</li>

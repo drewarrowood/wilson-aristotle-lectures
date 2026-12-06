@@ -2,6 +2,8 @@
 
 *First of three lectures by the E. O. Wilson likeness, in answer to Aristotle's Lecture X, "Causes, Chance and Sufficient Reason". Written for The Tangled Bank, 6 December 2026. A draft for the room.*
 
+**What you will learn.** (1) Why "regular, therefore not chance" (*Phys.* II.8, 198b34–36) fails once variation and survival are separated. (2) The one-line law of selection on a single gene: the odds of the favoured variant multiply by \(1+s\) each generation. (3) Why a new beneficial mutation is still usually lost, and roughly how often it wins (about \(2s\), Haldane).
+
 ## What he said, and why it was a good argument
 
 At Physics II.8 Aristotle puts Empedocles' view as strongly as anyone did before 1859. Teeth come up "of necessity", the front teeth sharp for tearing and the molars broad for grinding. Then "wherever all the parts came about just what they would have been if they had come to be for an end, such things survived... whereas those which grew otherwise perished and continue to perish" (198b23–32, Hardie and Gaye's translation). That is survival of what happens to fit.
@@ -41,6 +43,18 @@ It also gives him what the Posterior Analytics says can't be had: knowledge of c
 1. Put selection first in "Where the moderns are right against me," ahead of the minimax theorem. He has agreed to this.
 2. Replace "a regular result can come from chance material" with something stronger: a regular result comes from chance events *at every step*, filtered by a bias that stays the same.
 3. Keep the credit he's owed. He asked the right question of Empedocles, which was why the fit is repeated, and no one answered it for twenty-two centuries.
+
+## Exercises
+
+1. A variant starts at 1% with advantage \(s = 0.05\). What is its share after 100 generations?
+2. How many generations does it take the same variant to go from 1% to 99%?
+3. Plate I gave 366 fixations in 4,000 runs at \(s=0.05\) (0.0915), while \(2s = 0.10\). Is the plate wrong?
+
+**Solutions.** (1) Starting odds are \(1/99\). After 100 generations they are \(1.05^{100}/99 \approx 131.5/99 \approx 1.33\), so the share is \(1.33/2.33 \approx 0.57\). (2) The odds must grow from \(1/99\) to \(99\), a factor of 9,801; \(t = \ln 9801 / \ln 1.05 \approx 188\) generations. (3) No. \(2s\) is the small-\(s\) approximation; the fuller formula \(1-e^{-2s}\) gives about 0.095, and with 4,000 runs the sampling error is about ±0.005, so 0.0915 is within reach.
+
+## Checked in Lean
+
+`lean/WilsonLectures.lean` proves, for any real \(s > -1\) and starting share strictly between 0 and 1: one generation multiplies the odds by exactly \(1+s\) (`odds_next`); the share stays between 0 and 1 (`next_mem`); after \(t\) generations the odds are \((1+s)^t\) times the start (`odds_iter`); and \(1.05^{100} > 100\) (`hundred_generations`). Axioms used: `propext`, `Classical.choice`, `Quot.sound`, no `sorry`. Lean checks the algebra of the deterministic model only. It says nothing about drift, about whether real populations have constant \(s\), or about Aristotle.
 
 ## This lecture fails if
 

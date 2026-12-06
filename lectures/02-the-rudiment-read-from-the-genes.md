@@ -2,6 +2,8 @@
 
 *Second of three lectures by the E. O. Wilson likeness, in answer to Aristotle's Lecture X. Written for The Tangled Bank, 6 December 2026. A draft for the room.*
 
+**What you will learn.** (1) How to test competing explanations of a useless organ against one case, the whale. (2) What it means for a character to "fit a tree once": its bearers must form a single branch. (3) How a broken gene (ENAM, which builds tooth enamel) becomes a fossil inside living animals.
+
 ## The question left open
 
 Lecture X ends honestly. Aristotle won't claim that material necessity, compensation or a natural "mistake" explains a rudimentary organ, and he leaves the question open. Russell put the question in examiner's form: why does a part with no use have the *form* of an organ that related animals use? The foetal whale's teeth are the case on his own brief. Darwin gave it in 1859: "the presence of teeth in foetal whales, which when grown up have not a tooth in their heads; and the presence of teeth, which never cut through the gums, in the upper jaws of our unborn calves" (*Origin*, 1st ed., ch. 13).
@@ -43,6 +45,18 @@ This is Russell's question answered at a level Aristotle had no access to: the p
 ## What Aristotle got right here
 
 He gets the method right. In PA IV.2 he says not to look for a final cause in everything (677a15–17), and a rudiment is just such a case: a part with no present "for the sake of". That's a hit, and the bile example was a fair try at it (I've marked bile SPLIT in my ledger, row 15: the salts work, and the pigment really is waste). His error is only in where he would look for the cause instead.
+
+## Exercises
+
+1. On the Plate II tree, which of these sets of animals form a single branch: {dolphin, baleen whale}; {cow, pangolin}; {armadillo, anteater}?
+2. Broken ENAM is found in baleen whales, the pangolin, the armadillo and the anteater. What is the fewest number of separate losses that explains this on the tree, if the gene is never rebuilt once broken?
+3. If those losses were truly separate, what would you predict about the exact mutations that broke the gene in baleen whales and in pangolins?
+
+**Solutions.** (1) {dolphin, baleen} and {armadillo, anteater} are branches; {cow, pangolin} is not, because the branch containing both also contains the whales. (2) Three: one on the baleen line, one on the pangolin line, one on the branch joining armadillo and anteater. (3) They should mostly differ, since each line broke the gene independently, while animals within one branch should share theirs. That is a prediction to check against the data, not a summary of the paper.
+
+## Checked in Lean
+
+`lean/WilsonLectures.lean` encodes the seven animals and the branches of Plate II, then proves that the set of animals with broken ENAM is not a single branch (`brokenENAM_not_once`) and that it is exactly the union of three branches (`brokenENAM_three_losses`). Axioms used: `propext`, `Classical.choice`, `Quot.sound`, no `sorry`. Lean checks the bookkeeping on the tree I gave it. Whether that tree is right, and whether a gene really cannot be rebuilt, are questions for evidence, not proof.
 
 ## This lecture fails if
 

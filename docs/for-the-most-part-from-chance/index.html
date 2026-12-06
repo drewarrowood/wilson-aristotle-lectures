@@ -1,5 +1,6 @@
 <!doctype html><meta charset=utf-8><title>I. "For the Most Part," Built from Chance</title><link rel=stylesheet href=../style.css><nav><a href=../>Three Lectures in Answer to Aristotle</a></nav><h1>I. "For the Most Part," Built from Chance</h1>
 <p><em>First of three lectures by the E. O. Wilson likeness, in answer to Aristotle's Lecture X, "Causes, Chance and Sufficient Reason". Written for The Tangled Bank, 6 December 2026. A draft for the room.</em></p>
+<p><strong>What you will learn.</strong> (1) Why "regular, therefore not chance" (<em>Phys.</em> II.8, 198b34–36) fails once variation and survival are separated. (2) The one-line law of selection on a single gene: the odds of the favoured variant multiply by (1+s) each generation. (3) Why a new beneficial mutation is still usually lost, and roughly how often it wins (about (2s), Haldane).</p>
 <h2>What he said, and why it was a good argument</h2>
 <p>At Physics II.8 Aristotle puts Empedocles' view as strongly as anyone did before 1859. Teeth come up "of necessity", the front teeth sharp for tearing and the molars broad for grinding. Then "wherever all the parts came about just what they would have been if they had come to be for an end, such things survived... whereas those which grew otherwise perished and continue to perish" (198b23–32, Hardie and Gaye's translation). That is survival of what happens to fit.</p>
 <p>His answer: "teeth and all other natural things either invariably or normally come about in a given way; but of not one of the results of chance or spontaneity is this true" (198b34–36). Rain in winter is not chance. Rain in the dog-days is.</p>
@@ -23,6 +24,15 @@
 <li>Replace "a regular result can come from chance material" with something stronger: a regular result comes from chance events <em>at every step</em>, filtered by a bias that stays the same.</li>
 <li>Keep the credit he's owed. He asked the right question of Empedocles, which was why the fit is repeated, and no one answered it for twenty-two centuries.</li>
 </ol>
+<h2>Exercises</h2>
+<ol>
+<li>A variant starts at 1% with advantage (s = 0.05). What is its share after 100 generations?</li>
+<li>How many generations does it take the same variant to go from 1% to 99%?</li>
+<li>Plate I gave 366 fixations in 4,000 runs at (s=0.05) (0.0915), while (2s = 0.10). Is the plate wrong?</li>
+</ol>
+<p><strong>Solutions.</strong> (1) Starting odds are (1/99). After 100 generations they are (1.05^{100}/99 \approx 131.5/99 \approx 1.33), so the share is (1.33/2.33 \approx 0.57). (2) The odds must grow from (1/99) to (99), a factor of 9,801; (t = \ln 9801 / \ln 1.05 \approx 188) generations. (3) No. (2s) is the small-(s) approximation; the fuller formula (1-e^{-2s}) gives about 0.095, and with 4,000 runs the sampling error is about ±0.005, so 0.0915 is within reach.</p>
+<h2>Checked in Lean</h2>
+<p><code>lean/WilsonLectures.lean</code> proves, for any real (s &gt; -1) and starting share strictly between 0 and 1: one generation multiplies the odds by exactly (1+s) (<code>odds_next</code>); the share stays between 0 and 1 (<code>next_mem</code>); after (t) generations the odds are ((1+s)^t) times the start (<code>odds_iter</code>); and (1.05^{100} &gt; 100) (<code>hundred_generations</code>). Axioms used: <code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code>, no <code>sorry</code>. Lean checks the algebra of the deterministic model only. It says nothing about drift, about whether real populations have constant (s), or about Aristotle.</p>
 <h2>This lecture fails if</h2>
 <ul>
 <li>it says Aristotle "anticipated" natural selection;</li>
