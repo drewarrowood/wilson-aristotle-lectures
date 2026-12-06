@@ -1,0 +1,5 @@
+Compiled 2026-12-06 with Lean 4.34.1 + Mathlib (lake env lean lean/WilsonLectures.lean). No errors, no sorry.
+'WilsonLectures.odds_iter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WilsonLectures.brokenENAM_three_losses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WilsonLectures.sisterR_le_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WilsonLectures.one_father_example' depends on axioms: [propext, Classical.choice, Quot.sound]
